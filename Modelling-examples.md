@@ -1,20 +1,29 @@
 # Modelling examples
 
+## Declaring a resource
+
+Let's declare a basic example model, using a hard-coded URL.
+
 ```ruby
 class Example < Cardiac::Model::Base
-  self.base_resource = 'http://localhost/example'
+  self.base_resource = 'http://localhost:8081/example?api_version=1'
 
-  self.key_attributes = %w(example_id)
-  
-  attribute :example_id,  type: Integer
-  attribute :name,        type: String
+  attribute :id,    type: Integer
+  attribute :name,  type: String
 end
+```
 
-ex1 = Example.new
-ex1.id      # => nil
-ex1.to_key  # => nil
+Now, let's try that again using the DSL syntax.
 
-ex2 = Example.new(example_id: 123)
-ex2.id      # => '123'
-ex2.to_key  # => [123]
+```ruby
+class Example < Cardiac::Model::Base
+  resource 'http://localhost/' do
+    path  'example'
+    port  8081
+    query api_version: 1
+  end
+
+  attribute :id,    type: Integer
+  attribute :name,  type: String
+end
 ```
