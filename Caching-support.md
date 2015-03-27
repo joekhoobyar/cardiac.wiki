@@ -12,6 +12,8 @@ In addition to full HTTP cache control support, Cardiac also supplies a per-requ
 
 ## Model-level caching
 
+Using the `cache_all!` declaration in your model allows you to load all records up front, and then direct all subsequent requests for individual records to a class-level cache.  This class-level cache will obey an expiration time set by the remote system's HTTP response headers.
+
 ```ruby
 class Example < Cardiac::Model::Base
   self.base_resource = 'http://localhost/example'
